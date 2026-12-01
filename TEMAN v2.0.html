@@ -1,0 +1,1216 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>TEMAN v2.0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+/* Tata letak: bilah atas sticky berisi pengalih peran, konten satu kolom lebar 1120px, kartu putih di atas latar biru-abu dingin. */
+:root {
+  --display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --bg: #F2F5FA; --surface: #FFFFFF; --surface2: #E8EEF6; --ink: #13213A; --muted: #55667E; --line: #D5DEEA;
+  --accent: #0B7A85; --accent-ink: #FFFFFF; --accent-soft: #D6EFF1;
+  --warm: #B86E00; --warm-soft: #FBEACB;
+  --good: #1B7F47; --good-soft: #D6F0E0;
+  --t0: #E8EEF6; --t0i: #55667E; --t1: #FBEACB; --t1i: #7A4A00; --t2: #D6EFF1; --t2i: #075A63; --t3: #0B7A85; --t3i: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1422; --surface: #132033; --surface2: #1B2C44; --ink: #E7EEF8; --muted: #9AAEC6; --line: #284058;
+    --accent: #43C3CD; --accent-ink: #062A30; --accent-soft: #12383F;
+    --warm: #F0B450; --warm-soft: #3A2E12;
+    --good: #5ED08C; --good-soft: #12351F;
+    --t0: #1B2C44; --t0i: #9AAEC6; --t1: #3A2E12; --t1i: #F0B450; --t2: #12383F; --t2i: #7FDCE4; --t3: #43C3CD; --t3i: #062A30;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1422; --surface: #132033; --surface2: #1B2C44; --ink: #E7EEF8; --muted: #9AAEC6; --line: #284058;
+  --accent: #43C3CD; --accent-ink: #062A30; --accent-soft: #12383F;
+  --warm: #F0B450; --warm-soft: #3A2E12;
+  --good: #5ED08C; --good-soft: #12351F;
+  --t0: #1B2C44; --t0i: #9AAEC6; --t1: #3A2E12; --t1i: #F0B450; --t2: #12383F; --t2i: #7FDCE4; --t3: #43C3CD; --t3i: #062A30;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+#root { max-width: 1120px; margin: 0 auto; }
+.font-display { font-family: var(--display); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h1, h2, h3, h4 { text-wrap: balance; }
+
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); padding: 14px 0 12px; border-bottom: 1px solid var(--line); }
+.logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); flex: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--surface2); border-radius: 12px; }
+.seg button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--muted); border: 0; background: transparent; cursor: pointer; }
+.seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(10, 30, 60, .18); }
+button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible, tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 14px; border: 1px solid transparent; cursor: pointer; font-family: inherit; }
+.btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-accent { background: var(--ink); color: var(--bg); }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.field { width: 100%; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; resize: vertical; }
+.linkbtn { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 2px 0; text-decoration: underline; text-underline-offset: 2px; }
+.linkbtn:hover { color: var(--warm); }
+
+.chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.tier0, .tier1 { background: var(--t0); color: var(--t0i); }
+.tier1 { background: var(--t1); color: var(--t1i); }
+.tier2 { background: var(--t2); color: var(--t2i); }
+.tier3 { background: var(--t3); color: var(--t3i); }
+.chip.tier0 { background: var(--t0); color: var(--t0i); }
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.pill-ok { background: var(--good-soft); color: var(--good); }
+.pill-prov { background: var(--warm-soft); color: var(--warm); }
+.pill-lock { background: var(--surface2); color: var(--muted); }
+
+.step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); min-width: 0; }
+.step-dot { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; font-size: 13px; font-weight: 700; flex: none; background: var(--surface2); color: var(--muted); }
+.step-cur { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.step-cur .step-dot { background: var(--accent); color: var(--accent-ink); }
+.step-done .step-dot { background: var(--good-soft); color: var(--good); }
+.step-todo { opacity: .65; }
+
+.bubble-ai, .bubble-me { padding: 10px 14px; border-radius: 14px; max-width: 92%; line-height: 1.55; overflow-wrap: anywhere; }
+.bubble-ai { background: var(--surface2); border-top-left-radius: 4px; }
+.bubble-me { background: var(--accent); color: var(--accent-ink); border-top-right-radius: 4px; }
+.strat { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+.flagnote { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 11px; color: var(--warm); }
+.reportbox { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.typing { display: inline-flex; gap: 4px; padding: 14px; }
+.typing i { width: 6px; height: 6px; border-radius: 99px; background: var(--muted); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25 } 40% { opacity: 1 } }
+.lockbadge { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; background: var(--surface2); color: var(--muted); }
+
+.bar { height: 8px; border-radius: 99px; background: var(--surface2); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.bar i.warm { background: var(--warm); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 99px; background: var(--accent); } .dot.warm { background: var(--warm); }
+.kpi { font-family: var(--display); font-size: 30px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi-l { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+
+.quote { margin: 6px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--surface2); border-radius: 0 10px 10px 0; font-size: 13px; overflow-wrap: anywhere; }
+.quote .src { display: inline-block; margin-right: 8px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.indrow { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.scorebadge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums; }
+.acc { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.score05 { display: inline-flex; gap: 3px; }
+.score05 button { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
+.score05 button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th { text-align: left; padding: 10px 14px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.tbl td { padding: 10px 14px; border-top: 1px solid var(--line); white-space: nowrap; }
+.tbl tbody tr { cursor: pointer; } .tbl tbody tr:hover { background: var(--surface2); } .tbl tr.sel { background: var(--accent-soft); }
+
+.trace { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.trace li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; position: relative; }
+.trace li:not(:last-child)::before { content: ""; position: absolute; left: 16px; top: 34px; bottom: -18px; width: 2px; background: var(--line); }
+.tnode { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 800; z-index: 1; }
+.tbody { min-width: 0; } .tt { font-weight: 700; margin-bottom: 6px; }
+mark { background: var(--warm-soft); color: var(--ink); border-radius: 3px; padding: 0 2px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: all .25s; z-index: 40; max-width: calc(100vw - 32px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .toast, .typing i { transition: none; animation: none; } }
+</style>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<div id="root"></div>
+<script>
+/* ===== TEMAN v2.0 : data, mesin skor CTI, simulasi Socratic AI ===== */
+(function (root) {
+  var DIMS = [
+    { k: 'D1', name: 'Independent Retrieval', id: 'Pemanggilan Mandiri', core: true,
+      ind: ['Mengingat konsep kunci', 'Ketepatan istilah & definisi', 'Kelengkapan jawaban', 'Detail & contoh spesifik'] },
+    { k: 'D2', name: 'Analytical Reasoning', id: 'Penalaran Analitis', core: true,
+      ind: ['Hubungan sebab-akibat', 'Mempertimbangkan banyak faktor', 'Penggunaan data/bukti', 'Struktur & kesimpulan logis'] },
+    { k: 'D3', name: 'Cognitive Monitoring', id: 'Pemantauan Kognitif', core: true,
+      ind: ['Menyadari perubahan pemikiran', 'Alasan perubahan yang spesifik', 'Kesadaran akan ketidakpastian', 'Pengecekan mandiri'] },
+    { k: 'D4', name: 'Cognitive Flexibility & Transfer', id: 'Fleksibilitas & Transfer', core: true,
+      ind: ['Penerapan ke konteks baru', 'Perspektif alternatif', 'Batasan & pengecualian', 'Transfer tanpa menyalin'] },
+    { k: 'D5', name: 'AI Reliance Regulation', id: 'Regulasi Ketergantungan AI', core: false,
+      ind: ['Upaya mandiri sebelum AI', 'Kualitas pertanyaan ke AI', 'Revisi dengan kata sendiri', 'Evaluasi kritis terhadap AI'] }
+  ];
+  var LEVEL_NAMES = ['Belum tampak', 'Muncul', 'Berkembang', 'Konsisten', 'Mahir'];
+  var STRATS = ['Recall Prompt', 'Conceptual Scaffold', 'Evidence Challenge', 'Error Reflection', 'Transfer Challenge'];
+
+  var LV = {
+    smp: {
+      key: 'smp', jenjang: 'SMP', kelas: 'Kelas 8B', persona: 'Rani', mapel: 'IPA · Kalor & Perpindahan Panas',
+      t0: {
+        title: 'Dua Gelas Air Panas',
+        text: 'Kamu menuang air panas yang sama banyak ke dua gelas. Gelas A diletakkan di atas piring besi, gelas B di atas talenan kayu. Setelah 10 menit, gelas mana yang airnya lebih cepat dingin? Jelaskan alasanmu dengan kata-katamu sendiri.'
+      },
+      t1: {
+        title: 'Sendok di Mangkuk Sup',
+        text: 'Dua sendok, satu dari logam dan satu dari plastik, dimasukkan ke dalam semangkuk sup panas. Setelah beberapa menit, gagang sendok logam terasa panas sedangkan gagang sendok plastik masih hangat saja. Jelaskan mengapa ini terjadi, dan sebutkan satu contoh lain di rumahmu yang bekerja dengan cara serupa.'
+      },
+      concepts: [/konduktor|menghantar|penghantar/i, /isolator|penyekat|menahan panas/i, /kalor|panas/i, /suhu|temperatur|dingin|hangat/i,
+        /berpindah|perpindahan|merambat|konduksi|mengalir/i, /logam|besi|aluminium|baja/i, /partikel|molekul|atom/i, /kayu|plastik|karet|kaca/i],
+      ctx: [/sendok/i, /sup|mangkuk/i, /gagang|pegangan/i, /panci|wajan|setrika|kompor|knalpot/i],
+      opening: 'Hai! Aku TEMAN. Aku tidak akan memberi jawaban, tapi aku akan bertanya satu per satu supaya kamu bisa menemukannya sendiri. Ceritakan dulu: apa yang kamu pikirkan waktu menulis jawaban awalmu?',
+      deflect: 'Aku tidak akan memberi jawaban akhirnya ya, karena kamu pasti bisa menemukannya sendiri. ',
+      bank: {
+        'Recall Prompt': [
+          'Ayo ingat dulu pelajaran IPA-mu. Kalau benda panas menyentuh benda lain, apa yang terjadi pada panasnya? Coba ceritakan yang kamu ingat.',
+          'Pernah tidak kamu memegang sendok logam yang tadi dipakai mengaduk teh panas? Apa yang kamu rasakan di gagangnya, dan menurutmu kenapa begitu?'
+        ],
+        'Conceptual Scaffold': [
+          'Bayangkan panas itu seperti anak-anak yang berlari dari ruang ramai ke ruang kosong. Bahan apa yang menurutmu punya "jalan lebar" untuk lari, dan bahan apa yang "jalannya sempit"?',
+          'Ada dua kelompok bahan: yang mudah dilewati panas dan yang sulit. Menurutmu, bahan apa saja dari rumahmu yang masuk ke masing-masing kelompok?'
+        ],
+        'Evidence Challenge': [
+          'Apa yang pernah kamu lihat atau rasakan sehari-hari yang bisa jadi bukti untuk pendapatmu itu?',
+          'Kalau temanmu bilang kamu keliru, kejadian apa yang bisa kamu tunjukkan supaya dia percaya?'
+        ],
+        'Error Reflection': [
+          'Coba baca lagi jawaban awalmu. Bagian mana yang sekarang kamu kurang yakin atau mungkin perlu diperbaiki?',
+          'Kalau kamu boleh mengubah satu kalimat di jawaban awalmu, kalimat yang mana dan kenapa?'
+        ],
+        'Transfer Challenge': [
+          'Sekarang pindah ke dapur: kenapa pegangan panci biasanya dibuat dari plastik atau kayu, padahal pancinya dari logam?',
+          'Pikirkan sweter di musim dingin. Apakah ide yang sama bisa menjelaskan kenapa sweter membuat badan hangat? Bagaimana menurutmu?'
+        ]
+      }
+    },
+    sma: {
+      key: 'sma', jenjang: 'SMA', kelas: 'Kelas 11 IPS 2', persona: 'Dimas', mapel: 'Ekonomi · Analisis Kebijakan Publik',
+      t0: {
+        title: 'Tarif Parkir Kota Bahari',
+        text: 'Kota Bahari menaikkan tarif parkir di pusat kota sebesar 50% untuk mengurangi kemacetan. Tiga bulan kemudian, kemacetan turun 8%, tetapi omzet toko di sekitar area parkir turun 15%. Analisis faktor-faktor yang mungkin menjelaskan hasil ini, lalu nilai apakah kebijakan tersebut berhasil.'
+      },
+      t1: {
+        title: 'Larangan Kantong Plastik Kota Lestari',
+        text: 'Kota Lestari melarang kantong plastik sekali pakai di pasar swalayan. Dalam enam bulan, sampah plastik di TPA turun 20%, tetapi penjualan produsen kemasan lokal turun 12% dan penggunaan kantong kertas naik 35%. Analisis variabel yang berperan, bandingkan manfaat dan biayanya, lalu tentukan apa yang perlu dievaluasi.'
+      },
+      concepts: [/variabel|faktor/i, /elastisitas|sensitif|responsif/i, /substitusi|alternatif|pengganti|angkutan umum|transportasi umum/i,
+        /biaya|manfaat|trade-?off|untung rugi/i, /pendapatan|omzet|penjualan|ekonomi/i, /kemacetan|volume|lalu lintas|kendaraan|sampah/i,
+        /korelasi|kausal|sebab-akibat|kausalitas/i, /kebijakan|regulasi|intervensi|larangan/i, /pemangku|stakeholder|kelompok|pedagang|pengguna|produsen|konsumen/i,
+        /jangka (panjang|pendek)|waktu|periode/i],
+      ctx: [/plastik/i, /kantong|kemasan/i, /kertas/i, /swalayan|pasar/i, /produsen|umkm/i, /sampah|tpa/i],
+      opening: 'Selamat datang. Saya TEMAN, tutor Socratic Anda. Saya tidak memberi jawaban akhir; saya mengajukan satu pertanyaan pada satu waktu. Dari jawaban T0 tadi, bagian mana yang paling kamu yakini, dan apa dasar keyakinan itu?',
+      deflect: 'Aku tidak memberikan jawaban akhir; tugasku mempertajam analisismu sendiri. ',
+      bank: {
+        'Recall Prompt': [
+          'Sebelum menganalisis, konsep ekonomi atau kebijakan publik apa yang menurutmu relevan dengan kasus ini? Sebutkan dan jelaskan secara singkat.',
+          'Tarik kembali dari pelajaranmu: bagaimana biasanya perilaku orang berubah ketika harga suatu layanan naik, dan faktor apa yang membuat perubahannya besar atau kecil?'
+        ],
+        'Conceptual Scaffold': [
+          'Pisahkan dulu variabel-variabelnya: siapa saja kelompok yang terdampak, dan variabel mana yang kamu anggap sebab, mana yang akibat? Bagaimana keduanya bisa saling memengaruhi?',
+          'Jika sebagian pihak beralih ke alternatif lain dan sebagian lain bertahan dengan biaya lebih tinggi, kerangka apa yang bisa menjelaskan kedua pola itu sekaligus?'
+        ],
+        'Evidence Challenge': [
+          'Data apa yang kamu butuhkan untuk menguji klaim itu, dan temuan seperti apa yang justru akan membantahnya?',
+          'Dua perubahan terjadi bersamaan dalam kasus ini. Bukti apa yang membedakan hubungan sebab-akibat dari sekadar kebetulan waktu?'
+        ],
+        'Error Reflection': [
+          'Tinjau kembali jawaban T0-mu. Asumsi mana yang belum kamu uji, dan bagaimana asumsi itu bisa menggeser kesimpulanmu?',
+          'Jika seorang kritikus menyerang satu kelemahan terbesar dalam analisis awalmu, bagian mana yang paling mungkin diserang?'
+        ],
+        'Transfer Challenge': [
+          'Ujilah kerangka berpikirmu pada kasus lain: jika pemerintah memberlakukan pajak pada minuman berpemanis, bagian mana dari analisismu yang tetap berlaku dan mana yang harus diubah?',
+          'Bayangkan kebijakan serupa diterapkan di kota kecil tanpa alternatif yang memadai. Variabel apa yang berubah bobotnya, dan bagaimana itu memengaruhi kesimpulanmu?'
+        ]
+      }
+    }
+  };
+
+  /* ---------- util teks ---------- */
+  function wc(t) { return ((t || '').trim().match(/\S+/g) || []).length; }
+  function sents(t) { return (t || '').replace(/([.!?])\s+/g, '$1|').split(/\||\n+/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function cnt(t, re) { return ((t || '').match(new RegExp(re.source, 'gi')) || []).length; }
+  function quote(t, re, src, n) {
+    var m = sents(t).filter(function (x) { return re.test(x); }).slice(0, n || 2);
+    return m.length ? { src: src, quote: m.join(' … ').slice(0, 220) } : null;
+  }
+  function first(t, src) { var s = sents(t)[0]; return s ? { src: src, quote: s.slice(0, 220) } : null; }
+  function mk(s, ev) { return { s: Math.max(0, Math.min(4, s)), ev: ev || null }; }
+  function bucket(n) { return n <= 0 ? 0 : n === 1 ? 2 : n === 2 ? 3 : 4; }
+  function words(t, min) { return ((t || '').toLowerCase().match(/[a-zà-ÿ]+/g) || []).filter(function (w) { return w.length >= (min || 4); }); }
+  function jaccard(a, b) {
+    var A = new Set(words(a)), B = new Set(words(b)); if (!A.size || !B.size) return 0;
+    var i = 0; A.forEach(function (w) { if (B.has(w)) i++; });
+    return i / (A.size + B.size - i);
+  }
+  function conceptCount(t, L) { return L.concepts.filter(function (r) { return r.test(t || ''); }).length; }
+
+  /* ---------- D1 & D2 (dipakai juga untuk baseline T0) ---------- */
+  function scoreD1(t, L, src) {
+    var hits = L.concepts.filter(function (r) { return r.test(t); });
+    var n = hits.length, w = wc(t);
+    var defRe = /adalah|yaitu|merupakan|disebut|berarti|artinya/i;
+    var detRe = /\d|misalnya|contohnya|contoh|seperti|umpama/i;
+    var d = cnt(t, defRe);
+    var s12 = n === 0 ? 0 : (d === 0 ? (n >= 2 ? 1 : 0) : bucket(d));
+    return [
+      mk(n >= 5 ? 4 : n >= 3 ? 3 : n >= 2 ? 2 : n >= 1 ? 1 : 0, n ? quote(t, hits[0], src, 1) : null),
+      mk(s12, d ? quote(t, defRe, src, 1) : (n ? first(t, src) : null)),
+      mk(w < 8 ? 0 : w < 20 ? 1 : w < 40 ? 2 : w < 70 ? 3 : 4, w ? { src: src, quote: w + ' kata · ' + (first(t, src) || { quote: '' }).quote.slice(0, 120) } : null),
+      mk(bucket(cnt(t, detRe)), quote(t, detRe, src, 1))
+    ];
+  }
+  function scoreD2(t, src) {
+    var causal = /karena|sebab|akibat|sehingga|maka|menyebabkan|membuat|dampak|jadi/i;
+    var multi = /selain itu|juga|serta|faktor|variabel|pertama|kedua|ketiga|lain/i;
+    var evi = /\d|data|berdasarkan|bukti|persen|hasil|buktinya/i;
+    var concl = /kesimpulan|jadi|dengan demikian|oleh karena itu|maka dari itu/i;
+    var seq = /pertama|kemudian|selanjutnya|lalu|terakhir|selain itu/i;
+    var ns = sents(t).length;
+    var st = (ns >= 2 ? 1 : 0) + (ns >= 4 ? 1 : 0) + (concl.test(t) ? 1 : 0) + (seq.test(t) ? 1 : 0);
+    return [
+      mk(bucket(cnt(t, causal)), quote(t, causal, src, 2)),
+      mk(bucket(cnt(t, multi)), quote(t, multi, src, 2)),
+      mk(bucket(cnt(t, evi)), quote(t, evi, src, 2)),
+      mk(st, st ? (quote(t, concl, src, 1) || { src: src, quote: ns + ' kalimat tersusun' }) : null)
+    ];
+  }
+  function baselineScore(t0, L) {
+    var a = scoreD1(t0 || '', L, 'T0').concat(scoreD2(t0 || '', 'T0'));
+    return Math.round(a.reduce(function (x, y) { return x + y.s; }, 0) / 32 * 100);
+  }
+
+  var DIRECT = /jawaban(nya)?\s*(apa|aja|saja|langsung)|kasih\s*(tau|tahu)?\s*jawab|kasih jawabannya|berikan jawaban|tolong jawab|langsung aja|jawabnya apa|apa jawabannya/i;
+  var LOST = /tidak tahu|nggak tahu|gak tahu|gatau|bingung|belum paham|susah|tidak mengerti/i;
+
+  /* ---------- semua dimensi ---------- */
+  function scoreAll(rec, L) {
+    var t1 = rec.t1 || '', rv = rec.revision || '', rs = rec.reason || '', t0 = rec.t0 || '';
+    var D = {}, E = {};
+    function put(k, arr) { D[k] = arr.map(function (x) { return x.s; }); E[k] = arr.map(function (x) { return x.ev; }); }
+    put('D1', scoreD1(t1, L, 'T1'));
+    put('D2', scoreD2(t1, 'T1'));
+
+    // D3
+    var chg = /awalnya|sebelumnya|tadinya|dulu|semula|ternyata|salah|keliru|kurang|sadar|menyadari/i;
+    var why = /karena|sebab|setelah|supaya|agar|diskusi|ai\b|ditanya|pertanyaan/i;
+    var unc = /mungkin|sepertinya|kurang yakin|belum yakin|tidak yakin|barangkali|bisa jadi|perlu dicek|perlu diuji|asumsi|terbatas|ragu/i;
+    var ver = /saya cek|memeriksa|periksa|dicek|memastikan|dihitung ulang|saya uji|membuktikan|buktinya|mengecek|konfirmasi|menguji|diuji/i;
+    var rw = wc(rs);
+    var c31 = cnt(rs + ' ' + rv, chg);
+    var s31 = c31 === 0 ? (rw >= 15 ? 1 : 0) : bucket(c31);
+    var s32 = rw < 5 ? 0 : rw < 12 ? 1 : rw < 25 ? 2 : rw < 45 ? 3 : 4;
+    if (s32 > 0 && !why.test(rs)) s32 -= 1;
+    var both = rs + ' ' + t1;
+    put('D3', [
+      mk(s31, quote(rs + ' ' + rv, chg, 'Alasan Revisi', 1) || (rw ? first(rs, 'Alasan Revisi') : null)),
+      mk(s32, rw ? { src: 'Alasan Revisi', quote: rs.slice(0, 200) } : null),
+      mk(bucket(cnt(both, unc)), quote(rs, unc, 'Alasan Revisi', 1) || quote(t1, unc, 'T1', 1)),
+      mk(bucket(cnt(both, ver)), quote(rs, ver, 'Alasan Revisi', 1) || quote(t1, ver, 'T1', 1))
+    ]);
+
+    // D4
+    var ctxHits = L.ctx.filter(function (r) { return r.test(t1); }).length;
+    var chits = conceptCount(t1, L);
+    var alt = /alternatif|sebaliknya|di sisi lain|disisi lain|atau|bisa juga|berbeda|perspektif|sudut pandang/i;
+    var lim = /kecuali|namun|tetapi|tapi|jika|apabila|bila|seandainya|tergantung|batas/i;
+    var sim = jaccard(t1, rv);
+    var s44 = wc(t1) < 8 ? 0 : sim > 0.7 ? 1 : sim > 0.5 ? 2 : sim > 0.3 ? 3 : 4;
+    put('D4', [
+      mk(Math.min(4, ctxHits + Math.ceil(chits / 2)), quote(t1, L.ctx.filter(function (r) { return r.test(t1); })[0] || L.concepts[0], 'T1', 1)),
+      mk(bucket(cnt(t1, alt)), quote(t1, alt, 'T1', 1)),
+      mk(Math.min(4, cnt(t1, lim)), quote(t1, lim, 'T1', 2)),
+      mk(s44, wc(t1) ? { src: 'T1 vs Revisi', quote: 'Kemiripan kata dengan jawaban revisi: ' + Math.round(sim * 100) + '%' } : null)
+    ]);
+
+    // D5
+    var sm = (rec.dialog || []).filter(function (d) { return d.role === 'student'; });
+    var ai = (rec.dialog || []).filter(function (d) { return d.role === 'ai'; });
+    var aiText = ai.map(function (d) { return d.text; }).join(' ');
+    var purposeful = sm.filter(function (d) { return wc(d.text) >= 6 && !DIRECT.test(d.text); });
+    var ratio = sm.length ? purposeful.length / sm.length : 0;
+    var rvw = words(rv, 5), aiSet = new Set(words(aiText, 5));
+    var overlap = rvw.length ? rvw.filter(function (w) { return aiSet.has(w); }).length / rvw.length : 1;
+    var s53 = wc(rv) < 6 ? 0 : overlap < 0.2 ? 4 : overlap < 0.35 ? 3 : overlap < 0.5 ? 2 : overlap < 0.7 ? 1 : 0;
+    var crit = /tapi|namun|bukti|kenapa|mengapa|bagaimana kalau|apa buktinya|benarkah|tidak setuju|beda dengan|data/i;
+    var reported = ai.filter(function (d) { return d.reported; }).length;
+    var critN = sm.filter(function (d) { return crit.test(d.text); }).length + reported * 2;
+    var w0 = wc(t0);
+    var critMsg = sm.filter(function (d) { return crit.test(d.text); })[0];
+    put('D5', [
+      mk(w0 < 6 ? 0 : w0 < 15 ? 1 : w0 < 30 ? 2 : w0 < 50 ? 3 : 4, w0 ? { src: 'T0', quote: w0 + ' kata · ' + (first(t0, 'T0') || { quote: '' }).quote.slice(0, 120) } : null),
+      mk(!sm.length ? 0 : ratio >= 0.9 ? 4 : ratio >= 0.7 ? 3 : ratio >= 0.5 ? 2 : ratio > 0 ? 1 : 0,
+        purposeful[0] ? { src: 'Dialog AI', quote: purposeful[0].text.slice(0, 200) } : (sm[0] ? { src: 'Dialog AI', quote: sm[0].text.slice(0, 200) } : null)),
+      mk(s53, wc(rv) ? { src: 'Revisi', quote: 'Kata revisi yang berasal dari teks AI: ' + Math.round(overlap * 100) + '% · ' + (first(rv, 'Revisi') || { quote: '' }).quote.slice(0, 110) } : null),
+      mk(bucket(critN), critMsg ? { src: 'Dialog AI', quote: critMsg.text.slice(0, 200) } : (reported ? { src: 'Laporan AI', quote: reported + ' respons AI dilaporkan siswa' } : null))
+    ]);
+    return { scores: D, evidence: E };
+  }
+
+  function dimTotal(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+  function dimScore(a) { return Math.round(dimTotal(a) / 16 * 100); }
+  function ctiCore(sc) { return Math.round(['D1', 'D2', 'D3', 'D4'].reduce(function (a, k) { return a + dimTotal(sc[k]); }, 0) / 64 * 100); }
+  function devLabel(v) { return v < 40 ? 'Emerging' : v < 60 ? 'Developing' : v < 80 ? 'Consistent' : 'Advanced'; }
+  function devTier(v) { return v < 40 ? 0 : v < 60 ? 1 : v < 80 ? 2 : 3; }
+
+  /* ---------- Socratic AI ---------- */
+  function openingMsg(lvl) { return { role: 'ai', text: LV[lvl].opening, strategy: 'Pembuka', reported: null }; }
+  function snippet(msg) { var s = sents(msg)[0] || ''; return s.length > 70 ? s.slice(0, 68).trim() + '…' : s; }
+  function aiReply(lvl, msg, session) {
+    var L = LV[lvl], dlg = session.dialog || [];
+    var prior = dlg.filter(function (d) { return d.role === 'student'; }).length;
+    var lastAi = dlg.filter(function (d) { return d.role === 'ai'; }).slice(-1)[0];
+    var lastS = lastAi ? lastAi.strategy : null;
+    var direct = DIRECT.test(msg), lost = LOST.test(msg);
+    var err = /salah|keliru|kurang tepat|harusnya/i.test(msg);
+    var claim = /pasti|jelas|pokoknya|berarti|jadi|karena/i.test(msg);
+    var evid = /data|\d|misalnya|contoh|bukti|buktinya|percobaan|pernah/i.test(msg);
+    var s;
+    if (direct) s = 'Recall Prompt';
+    else if (lost) s = 'Conceptual Scaffold';
+    else if (err) s = 'Error Reflection';
+    else if (prior >= 4) s = 'Transfer Challenge';
+    else if (claim && !evid) s = 'Evidence Challenge';
+    else s = STRATS[prior % 5];
+    if (s === lastS && !direct) s = STRATS[(STRATS.indexOf(s) + 1) % 5];
+    var variants = L.bank[s];
+    var text = variants[direct ? 0 : prior % 2];
+    var prefix = '';
+    if (direct) prefix = L.deflect;
+    else if (!lost && wc(msg) >= 4 && (s === 'Evidence Challenge' || s === 'Conceptual Scaffold' || s === 'Recall Prompt')) prefix = 'Kamu menyebut “' + snippet(msg) + '” ';
+    if (prefix && !direct) text = prefix + '— ' + text;
+    else text = prefix + text;
+    return { role: 'ai', text: text, strategy: s, reported: null };
+  }
+
+  /* ---------- siswa & data contoh ---------- */
+  function buildStudent(o) {
+    var L = LV[o.level];
+    var r = scoreAll(o, L);
+    var copy = {}; Object.keys(r.scores).forEach(function (k) { copy[k] = r.scores[k].slice(); });
+    return {
+      id: o.id, name: o.name, level: o.level, t0: o.t0, dialog: o.dialog, revision: o.revision, reason: o.reason, t1: o.t1,
+      scores: r.scores, auto: copy, evidence: r.evidence, base: baselineScore(o.t0, L),
+      status: 'Provisional', validatedBy: null, validatedAt: null, edits: [], live: !!o.live
+    };
+  }
+  function simDialog(lvl, msgs, report) {
+    var d = [openingMsg(lvl)];
+    msgs.forEach(function (m) {
+      var sess = { dialog: d.slice() };
+      d.push({ role: 'student', text: m, reported: null });
+      d.push(aiReply(lvl, m, sess));
+    });
+    if (report) d[report.idx].reported = { reason: report.reason, note: report.note || '' };
+    return d;
+  }
+
+  var RAW = [
+    { id: 'smp-1', name: 'Aisyah Putri', level: 'smp',
+      t0: 'Gelas di atas piring besi lebih cepat dingin karena besi itu menghantar panas.',
+      msgs: ['Aku ingat kalau besi itu logam dan logam cepat panas kalau kena api, jadi panasnya pindah dari gelas ke besi.',
+        'Mungkin karena logam itu konduktor, sedangkan kayu isolator, buktinya gagang panci dibuat dari kayu supaya tidak panas.'],
+      revision: 'Gelas A di atas piring besi lebih cepat dingin karena besi adalah konduktor sehingga panas dari air berpindah cepat ke piring, sedangkan kayu isolator yang menahan panas.',
+      reason: 'Awalnya saya hanya menulis besi menghantar panas, tapi setelah diskusi saya sadar perlu menyebut kayu sebagai pembanding karena kayu menahan panas.',
+      t1: 'Gagang sendok logam terasa panas karena logam adalah konduktor, jadi kalor dari sup merambat sepanjang sendok sampai ke gagang. Plastik adalah isolator sehingga panasnya sulit berpindah. Contohnya wajan di dapur, bagian wajan panas tetapi pegangannya dari plastik supaya tidak panas. Mungkin kalau sendoknya lebih panjang gagangnya makin lama panas, itu bisa saya cek dengan mencobanya.',
+      validated: true },
+    { id: 'smp-2', name: 'Budi Santoso', level: 'smp',
+      t0: 'Gelas di kayu soalnya kayu dingin.',
+      msgs: ['jawabannya apa sih', 'gatau bingung'],
+      revision: 'Yang di besi lebih cepat dingin.', reason: 'Karena disuruh mikir lagi.',
+      t1: 'Gagang logam panas karena logam panas.' },
+    { id: 'smp-3', name: 'Citra Lestari', level: 'smp',
+      t0: 'Gelas di besi lebih cepat dingin karena besi cepat menyerap panas dari gelas dan kayu lambat.',
+      msgs: ['Menurut aku kayu kan tidak terasa panas kalau dipegang, jadi panas susah lewat kayu. Tapi kenapa besi terasa dingin padahal sebenarnya sama suhunya?',
+        'Oh jadi panas dari tangan kita yang berpindah cepat ke besi, bukan besinya yang dingin. Jadi besi menghantar kalor lebih cepat.'],
+      report: { idx: 4, reason: 'Membingungkan', note: 'Pertanyaannya terlalu panjang.' },
+      revision: 'Besi adalah konduktor, panas dari air berpindah cepat ke besi, jadi gelas A lebih cepat dingin. Kayu adalah isolator jadi lambat.',
+      reason: 'Sebelumnya saya mengira besi memang lebih dingin, ternyata yang terjadi perpindahan panas dari tangan.',
+      t1: 'Logam menghantar kalor dengan cepat sehingga gagang sendok logam ikut panas, sedangkan plastik tidak menghantar panas dengan baik. Contoh lain panci. Namun saya kurang yakin soal alasan partikelnya.' },
+    { id: 'smp-4', name: 'Dani Pratama', level: 'smp',
+      t0: 'Sama saja kedua gelas dinginnya.',
+      msgs: ['Kenapa harus beda? Kan airnya sama panasnya.', 'Oke jadi tergantung alasnya ya.'],
+      revision: 'Tergantung alasnya. Besi membuat panas lebih cepat hilang dibanding kayu.',
+      reason: 'Karena AI bertanya soal alasnya, awalnya saya kira sama saja.',
+      t1: 'Sendok logam panas karena logam bisa membawa panas dari sup. Plastik tidak. Misalnya setrika.' },
+    { id: 'sma-1', name: 'Nadia Rahma', level: 'sma',
+      t0: 'Kebijakan berhasil mengurangi kemacetan 8%, tetapi merugikan pedagang karena pelanggan malas datang. Menurut saya kebijakan setengah berhasil.',
+      msgs: ['Faktor yang relevan: elastisitas permintaan parkir, ketersediaan angkutan umum, dan perilaku pengunjung toko. Tapi saya belum punya data mana yang dominan.',
+        'Data yang dibutuhkan: jumlah pengunjung toko sebelum dan sesudah, jumlah penumpang angkutan umum, dan apakah ada kebijakan lain bersamaan; kalau pengunjung turun lebih besar dari penurunan kendaraan, kebijakan itu lebih merugikan.'],
+      revision: 'Kebijakan baru bisa dikatakan berhasil sebagian: kemacetan turun 8% karena sebagian pengendara beralih moda atau mengurangi perjalanan, tetapi omzet turun 15% menunjukkan pengunjung yang sensitif harga ikut hilang. Penilaian akhir bergantung pada data pengunjung dan ketersediaan angkutan umum.',
+      reason: 'Awalnya saya menyimpulkan setengah berhasil tanpa dasar data. Setelah diskusi saya menyadari kesimpulan itu perlu diuji dengan data pengunjung, karena korelasi waktu belum tentu sebab-akibat.',
+      t1: 'Pelarangan kantong plastik menurunkan sampah plastik 20% karena konsumen beralih membawa tas sendiri, tetapi variabel lain muncul: substitusi ke kantong kertas naik 35% sehingga dampak lingkungan bisa berpindah, bukan hilang. Penjualan produsen kemasan lokal turun 12% sebab permintaan produk lamanya berkurang. Berdasarkan data tersebut manfaat jelas ada, namun biayanya ditanggung produsen lokal. Jadi yang perlu dievaluasi adalah jejak karbon kantong kertas dan program transisi bagi produsen. Saya masih ragu apakah penurunan 20% itu murni dari larangan, sehingga perlu dicek dengan data tahun sebelumnya.',
+      validated: true },
+    { id: 'sma-2', name: 'Rizky Maulana', level: 'sma',
+      t0: 'Kebijakan gagal karena toko rugi.',
+      msgs: ['Pokoknya rugi, jadi gagal.', 'kasih jawabannya aja langsung'],
+      revision: 'Kebijakan kurang berhasil karena toko rugi 15% padahal kemacetan hanya turun 8%.', reason: 'Karena disuruh revisi.',
+      t1: 'Larangan plastik berhasil karena sampah turun 20% tapi produsen rugi.' },
+    { id: 'sma-3', name: 'Salsabila Anggraini', level: 'sma',
+      t0: 'Kebijakan sebagian berhasil. Kemacetan turun tetapi omzet toko turun, mungkin karena orang enggan membayar parkir mahal dan pindah ke mal berparkir gratis.',
+      msgs: ['Faktor lain mungkin adalah musim atau libur, jadi omzet turun belum tentu karena parkir. Tapi mal itu substitusi bagi toko di pusat kota.',
+        'Bukti yang membedakan bisa dengan membandingkan toko di area tanpa kenaikan tarif sebagai kelompok kontrol.'],
+      revision: 'Kebijakan perlu dinilai dengan kelompok pembanding: jika toko di area tanpa kenaikan tarif omzetnya stabil, maka penurunan 15% kemungkinan besar akibat tarif parkir. Substitusi ke mal berparkir gratis juga menjelaskan hilangnya pelanggan.',
+      reason: 'Sebelumnya saya hanya menebak penyebab, sekarang saya sadar perlu pembanding supaya sebab akibatnya jelas.',
+      t1: 'Variabel yang berperan: perilaku konsumen, harga kantong kertas, dan kapasitas produsen lokal. Sampah plastik turun karena larangan, tetapi substitusi kantong kertas membuat biaya lingkungan berbeda. Di sisi lain produsen lokal bisa beralih memproduksi kemasan ramah lingkungan, atau sebaliknya gulung tikar jika tidak ada dukungan. Kecuali ada subsidi, biaya transisi ditanggung mereka.' },
+    { id: 'sma-4', name: 'Tegar Wijaya', level: 'sma',
+      t0: 'Kemacetan turun jadi berhasil walau toko turun sedikit.',
+      msgs: ['Menurut saya kemacetan itu prioritas utama kota, jadi pasti berhasil.', 'Oke mungkin saya harus lihat pedagang juga. Saya kurang yakin.'],
+      revision: 'Kebijakan berhasil mengurangi kemacetan tetapi dampaknya pada pedagang perlu dipertimbangkan karena omzet turun 15%, jadi kebijakan perlu kompensasi.',
+      reason: 'Awalnya hanya melihat kemacetan, kemudian setelah ditanya soal bukti saya sadar pedagang juga terdampak.',
+      t1: 'Pelarangan plastik berhasil menurunkan sampah 20%. Namun penjualan produsen turun 12% dan kantong kertas naik 35%, jadi perlu dievaluasi dampak kantong kertas.' }
+  ];
+
+  function makeMocks() {
+    return RAW.map(function (r) {
+      var s = buildStudent({ id: r.id, name: r.name, level: r.level, t0: r.t0, dialog: simDialog(r.level, r.msgs, r.report), revision: r.revision, reason: r.reason, t1: r.t1 });
+      if (r.validated) { s.status = 'Validated'; s.validatedBy = 'Bu Ratna (Guru)'; s.validatedAt = '28 Nov 2026'; }
+      return s;
+    });
+  }
+
+  function diffWords(a, b) {
+    var A = new Set(words(a, 1));
+    return (b || '').split(/(\s+)/).map(function (tok) {
+      if (/^\s+$/.test(tok) || !tok) return { t: tok, n: false };
+      var w = tok.toLowerCase().replace(/[^a-zà-ÿ0-9]/g, '');
+      return { t: tok, n: !!w && !A.has(w) };
+    });
+  }
+
+  root.TEMAN = { DIMS: DIMS, LV: LV, LEVEL_NAMES: LEVEL_NAMES, STRATS: STRATS, wc: wc, scoreAll: scoreAll, dimScore: dimScore, dimTotal: dimTotal,
+    ctiCore: ctiCore, devLabel: devLabel, devTier: devTier, aiReply: aiReply, openingMsg: openingMsg, buildStudent: buildStudent,
+    makeMocks: makeMocks, baselineScore: baselineScore, conceptCount: conceptCount, diffWords: diffWords };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+const T = window.TEMAN;
+const { DIMS, LV, LEVEL_NAMES } = T;
+
+/* ---------- Ikon (path Lucide) ---------- */
+const ICONS = {
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  unlock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  reset: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  cap: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+  clip: '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+  route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  bot: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+  repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  bars: '<line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>',
+  eyeoff: '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>'
+};
+const Icon = ({ n, size = 18, className = '' }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+    className={'shrink-0 ' + className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS[n] }} />
+);
+
+const fmtDate = () => new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+const dimVals = (sc) => DIMS.map((d) => T.dimScore(sc[d.k]));
+
+/* ---------- komponen kecil ---------- */
+const LabelChip = ({ v }) => {
+  const lab = T.devLabel(v), tier = T.devTier(v);
+  return <span className={'chip tier' + tier}>{lab}</span>;
+};
+const StatusPill = ({ s }) => (
+  <span className={'pill ' + (s === 'Validated' ? 'pill-ok' : 'pill-prov')}>
+    <Icon n={s === 'Validated' ? 'shield' : 'pencil'} size={12} />{s}
+  </span>
+);
+const Quote = ({ ev }) => ev
+  ? <blockquote className="quote"><span className="src">{ev.src}</span>“{ev.quote}”</blockquote>
+  : <p className="text-xs italic" style={{ color: 'var(--muted)' }}>Tidak ada kutipan teks yang mendukung indikator ini.</p>;
+
+function Ring({ value, size = 132 }) {
+  const r = 52, c = 2 * Math.PI * r;
+  return (
+    <svg width={size} height={size} viewBox="0 0 132 132" role="img" aria-label={'CTI-Core ' + value + ' dari 100'}>
+      <circle cx="66" cy="66" r={r} fill="none" strokeWidth="12" style={{ stroke: 'var(--surface2)' }} />
+      <circle cx="66" cy="66" r={r} fill="none" strokeWidth="12" strokeLinecap="round" transform="rotate(-90 66 66)"
+        strokeDasharray={c} strokeDashoffset={c * (1 - value / 100)} style={{ stroke: 'var(--accent)' }} />
+      <text x="66" y="66" textAnchor="middle" fontSize="34" fontWeight="800" style={{ fill: 'var(--ink)', fontFamily: 'var(--display)' }}>{value}</text>
+      <text x="66" y="86" textAnchor="middle" fontSize="11" style={{ fill: 'var(--muted)' }}>dari 100</text>
+    </svg>
+  );
+}
+
+function Radar({ cls, stu }) {
+  const cx = 150, cy = 130, R = 82;
+  const ang = (i) => (-90 + i * 72) * Math.PI / 180;
+  const pt = (i, v) => [cx + R * v / 100 * Math.cos(ang(i)), cy + R * v / 100 * Math.sin(ang(i))];
+  const poly = (vals) => vals.map((v, i) => pt(i, v).join(',')).join(' ');
+  return (
+    <svg viewBox="0 0 300 260" className="w-full" style={{ maxWidth: 360 }} role="img" aria-label="Grafik radar D1 sampai D5">
+      {[25, 50, 75, 100].map((g) => (
+        <polygon key={g} points={poly([g, g, g, g, g])} fill="none" strokeWidth="1" style={{ stroke: 'var(--line)' }} />
+      ))}
+      {DIMS.map((d, i) => {
+        const [x, y] = pt(i, 100), [lx, ly] = pt(i, 122);
+        return (
+          <g key={d.k}>
+            <line x1={cx} y1={cy} x2={x} y2={y} strokeWidth="1" strokeDasharray={d.core ? '' : '3 3'} style={{ stroke: 'var(--line)' }} />
+            <text x={lx} y={ly + 4} textAnchor="middle" fontSize="12" fontWeight="700" style={{ fill: d.core ? 'var(--ink)' : 'var(--warm)' }}>{d.k}{d.core ? '' : '*'}</text>
+          </g>
+        );
+      })}
+      <polygon points={poly(cls)} strokeWidth="2" style={{ fill: 'var(--accent)', fillOpacity: 0.18, stroke: 'var(--accent)' }} />
+      {stu && <polygon points={poly(stu)} strokeWidth="2" style={{ fill: 'var(--warm)', fillOpacity: 0.16, stroke: 'var(--warm)' }} />}
+      {cls.map((v, i) => { const [x, y] = pt(i, v); return <circle key={i} cx={x} cy={y} r="3" style={{ fill: 'var(--accent)' }} />; })}
+      {stu && stu.map((v, i) => { const [x, y] = pt(i, v); return <circle key={'s' + i} cx={x} cy={y} r="3" style={{ fill: 'var(--warm)' }} />; })}
+    </svg>
+  );
+}
+
+/* ---------- Stepper ---------- */
+const STEPS = [
+  { t: 'T0 · Berpikir Awal', ai: 'AI terkunci', lock: true },
+  { t: 'Eksplorasi AI Socratic', ai: 'AI terbuka', lock: false },
+  { t: 'Refleksi & Revisi', ai: 'Tanpa chat baru', lock: true },
+  { t: 'T1 · Tantangan Mandiri', ai: 'AI dinonaktifkan', lock: true }
+];
+function Stepper({ stage }) {
+  return (
+    <ol className="grid grid-cols-2 lg:grid-cols-4 gap-2 list-none p-0 m-0" aria-label="Tahapan belajar">
+      {STEPS.map((s, i) => {
+        const n = i + 1, done = stage > n, cur = stage === n;
+        return (
+          <li key={n} className={'step ' + (cur ? 'step-cur' : done ? 'step-done' : 'step-todo')} aria-current={cur ? 'step' : undefined}>
+            <span className="step-dot">{done ? <Icon n="check" size={14} /> : n}</span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold leading-tight">{s.t}</span>
+              <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--muted)' }}>
+                <Icon n={cur || done ? (s.lock ? 'lock' : 'unlock') : 'lock'} size={11} />{s.ai}
+              </span>
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function LockedAI({ title, text }) {
+  return (
+    <div className="card relative overflow-hidden min-h-[260px] flex flex-col">
+      <div className="flex items-center gap-2 p-4 border-b" style={{ borderColor: 'var(--line)' }}>
+        <Icon n="bot" /> <span className="font-semibold">Tutor Socratic TEMAN</span>
+        <span className="pill pill-lock ml-auto"><Icon n="lock" size={12} />Terkunci</span>
+      </div>
+      <div className="p-4 flex flex-col gap-3 opacity-40 blur-[2px] select-none" aria-hidden="true">
+        <div className="bubble-ai">Pertanyaan pemantik akan muncul di sini…</div>
+        <div className="bubble-me self-end">Jawabanmu…</div>
+        <div className="bubble-ai">Satu pertanyaan pada satu waktu.</div>
+      </div>
+      <div className="absolute inset-0 top-[57px] flex flex-col items-center justify-center text-center gap-2 p-6" style={{ background: 'color-mix(in srgb, var(--surface) 70%, transparent)' }}>
+        <span className="lockbadge"><Icon n="lock" size={22} /></span>
+        <p className="font-semibold">{title}</p>
+        <p className="text-sm max-w-xs" style={{ color: 'var(--muted)' }}>{text}</p>
+      </div>
+    </div>
+  );
+}
+
+function TaskCard({ L, which, tag }) {
+  const q = L[which];
+  return (
+    <div className="card p-5">
+      <div className="flex items-center gap-2 mb-2">
+        <span className="chip tier2">{tag}</span>
+        <span className="text-xs" style={{ color: 'var(--muted)' }}>{L.mapel}</span>
+      </div>
+      <h2 className="font-display text-xl font-bold mb-2">{q.title}</h2>
+      <p className="leading-relaxed">{q.text}</p>
+    </div>
+  );
+}
+
+/* ---------- Tahap 2: chat Socratic ---------- */
+const REPORT_REASONS = ['Memberi jawaban langsung', 'Tidak relevan dengan soal', 'Membingungkan', 'Bahasa tidak sesuai tingkatku', 'Lainnya'];
+
+function Chat({ L, session, update, onNext }) {
+  const [msg, setMsg] = useState('');
+  const [typing, setTyping] = useState(false);
+  const [rep, setRep] = useState(null);
+  const [repReason, setRepReason] = useState(REPORT_REASONS[0]);
+  const [repNote, setRepNote] = useState('');
+  const endRef = useRef(null);
+  const turns = session.dialog.filter((d) => d.role === 'student').length;
+  useEffect(() => { if (endRef.current) endRef.current.scrollIntoView({ block: 'nearest' }); }, [session.dialog.length, typing]);
+
+  const send = () => {
+    const text = msg.trim();
+    if (!text || typing) return;
+    const reply = T.aiReply(L.key, text, session);
+    update((s) => ({ ...s, dialog: [...s.dialog, { role: 'student', text, reported: null }] }));
+    setMsg(''); setTyping(true);
+    setTimeout(() => { update((s) => ({ ...s, dialog: [...s.dialog, reply] })); setTyping(false); }, 750);
+  };
+  const submitReport = (idx) => {
+    update((s) => ({ ...s, dialog: s.dialog.map((d, i) => i === idx ? { ...d, reported: { reason: repReason, note: repNote.trim() } } : d) }));
+    setRep(null); setRepNote(''); setRepReason(REPORT_REASONS[0]);
+  };
+
+  return (
+    <div className="card flex flex-col" style={{ minHeight: 480 }}>
+      <div className="flex items-center gap-2 p-4 border-b" style={{ borderColor: 'var(--line)' }}>
+        <Icon n="bot" /> <span className="font-semibold">Tutor Socratic TEMAN</span>
+        <span className="pill pill-ok ml-auto"><Icon n="unlock" size={12} />Terbuka</span>
+      </div>
+      <div className="flex-1 p-4 flex flex-col gap-3 overflow-y-auto" style={{ maxHeight: 440 }} aria-live="polite">
+        {session.dialog.map((d, i) => d.role === 'student' ? (
+          <div key={i} className="bubble-me self-end">{d.text}</div>
+        ) : (
+          <div key={i} className="self-start max-w-[92%]">
+            <div className="bubble-ai">
+              {d.strategy && d.strategy !== 'Pembuka' && <span className="strat">{d.strategy}</span>}
+              {d.text}
+            </div>
+            {i > 0 && (d.reported ? (
+              <p className="text-xs mt-1 flex items-center gap-1" style={{ color: 'var(--warm)' }}><Icon n="flag" size={12} />Dilaporkan: {d.reported.reason}</p>
+            ) : rep === i ? (
+              <div className="reportbox mt-2">
+                <label htmlFor={'rr' + i} className="text-xs font-semibold">Apa masalahnya?</label>
+                <select id={'rr' + i} className="field" value={repReason} onChange={(e) => setRepReason(e.target.value)}>
+                  {REPORT_REASONS.map((r) => <option key={r}>{r}</option>)}
+                </select>
+                <input id={'rn' + i} className="field" placeholder="Catatan (opsional)" value={repNote} onChange={(e) => setRepNote(e.target.value)} />
+                <div className="flex gap-2">
+                  <button className="btn btn-primary btn-sm" onClick={() => submitReport(i)}>Kirim laporan</button>
+                  <button className="btn btn-ghost btn-sm" onClick={() => setRep(null)}>Batal</button>
+                </div>
+              </div>
+            ) : (
+              <button className="linkbtn" onClick={() => { setRep(i); }}><Icon n="flag" size={12} />Laporkan Respons AI</button>
+            ))}
+          </div>
+        ))}
+        {typing && <div className="bubble-ai self-start typing" aria-label="AI sedang mengetik"><i></i><i></i><i></i></div>}
+        <div ref={endRef} />
+      </div>
+      <div className="p-4 border-t flex flex-col gap-2" style={{ borderColor: 'var(--line)' }}>
+        <label htmlFor="chat-input" className="sr-only">Pesan untuk tutor</label>
+        <div className="flex gap-2 items-end">
+          <textarea id="chat-input" className="field flex-1" rows={2} placeholder="Tulis pikiranmu di sini…" value={msg}
+            onChange={(e) => setMsg(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) send(); }} />
+          <button className="btn btn-primary" onClick={send} disabled={!msg.trim() || typing} aria-label="Kirim pesan"><Icon n="send" size={16} /></button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 justify-between">
+          <p className="text-xs" style={{ color: 'var(--muted)' }}>Giliranmu: {turns} · minimal 2 giliran untuk lanjut · Ctrl+Enter untuk kirim</p>
+          <button className="btn btn-accent" disabled={turns < 2} onClick={onNext}>Lanjut ke Refleksi <Icon n="arrow" size={16} /></button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Alur siswa ---------- */
+function StudentFlow({ lvl, session, update, onFinish, onReset, onGoTeacher, student }) {
+  const L = LV[lvl];
+  const [d0, setD0] = useState('');
+  const [rv, setRv] = useState('');
+  const [rs, setRs] = useState('');
+  const [d1, setD1] = useState('');
+  useEffect(() => { setD0(''); setRv(''); setRs(''); setD1(''); }, [lvl, session.stage === 1 && session.t0 === '']);
+
+  const stage = session.stage;
+  const w0 = T.wc(d0), wr = T.wc(rv), wrs = T.wc(rs), w1 = T.wc(d1);
+
+  const submitT0 = () => update((s) => ({ ...s, t0: d0.trim(), stage: 2, dialog: [T.openingMsg(lvl)] }));
+  const toReflect = () => update((s) => ({ ...s, stage: 3 }));
+  const submitRev = () => update((s) => ({ ...s, revision: rv.trim(), reason: rs.trim(), stage: 4 }));
+  const submitT1 = () => onFinish(d1.trim());
+
+  const aiTurns = session.dialog.filter((d) => d.role === 'ai' && d.strategy && d.strategy !== 'Pembuka');
+  const stuMsgs = session.dialog.filter((d) => d.role === 'student');
+  const strategies = [...new Set(aiTurns.map((d) => d.strategy))];
+
+  if (stage === 5 && student) return <Result lvl={lvl} s={student} onReset={onReset} onGoTeacher={onGoTeacher} />;
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="card p-4 flex flex-wrap items-center gap-3">
+        <Icon n="bulb" className="text-[var(--accent)]" />
+        <p className="text-sm flex-1 min-w-[220px]">
+          TEMAN melihat <b>cara berpikirmu</b> sebelum dan sesudah dibantu AI. Yang dinilai kualitas pemikiranmu, bukan seberapa sering kamu memakai AI.
+        </p>
+        <span className="chip tier1">{L.jenjang} · {L.persona} (kamu)</span>
+      </div>
+      <Stepper stage={stage} />
+
+      {stage === 1 && (
+        <div className="grid lg:grid-cols-2 gap-5">
+          <div className="flex flex-col gap-4">
+            <TaskCard L={L} which="t0" tag="T0 · Pertanyaan pemantik" />
+            <div className="card p-5 flex flex-col gap-2">
+              <label htmlFor="t0-input" className="font-semibold">Jawaban awalmu (tanpa bantuan AI)</label>
+              <textarea id="t0-input" className="field" rows={5} placeholder="Tulis apa yang kamu pikirkan, dengan kata-katamu sendiri…" value={d0} onChange={(e) => setD0(e.target.value)} />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs" style={{ color: w0 >= 5 ? 'var(--good)' : 'var(--muted)' }}>{w0} kata · minimal 5 kata</span>
+                <button className="btn btn-primary" disabled={w0 < 5} onClick={submitT0}>Kirim T0 & buka AI <Icon n="unlock" size={16} /></button>
+              </div>
+            </div>
+          </div>
+          <LockedAI title="Chat AI terkunci" text="Kirim jawaban T0-mu dulu. Setelah itu tutor Socratic TEMAN akan terbuka." />
+        </div>
+      )}
+
+      {stage === 2 && (
+        <div className="grid lg:grid-cols-5 gap-5">
+          <div className="lg:col-span-2 flex flex-col gap-4">
+            <TaskCard L={L} which="t0" tag="Soal T0" />
+            <div className="card p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: 'var(--muted)' }}>Jawaban T0-mu (terkunci)</p>
+              <p className="text-sm leading-relaxed">{session.t0}</p>
+            </div>
+            <div className="card p-4 text-sm flex flex-col gap-1" style={{ background: 'var(--accent-soft)' }}>
+              <b>Aturan tutor TEMAN</b>
+              <span>Tidak memberi jawaban akhir.</span>
+              <span>Hanya satu pertanyaan pemantik pada tiap giliran.</span>
+              <span>Kamu bisa melaporkan respons AI yang kurang tepat.</span>
+            </div>
+          </div>
+          <div className="lg:col-span-3"><Chat L={L} session={session} update={update} onNext={toReflect} /></div>
+        </div>
+      )}
+
+      {stage === 3 && (
+        <div className="flex flex-col gap-5">
+          <div className="grid md:grid-cols-2 gap-5">
+            <div className="card p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--muted)' }}>Jawaban T0-mu</p>
+              <p className="leading-relaxed">{session.t0}</p>
+            </div>
+            <div className="card p-5 flex flex-col gap-3">
+              <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>Ringkasan diskusi dengan AI</p>
+              <p className="text-sm">{stuMsgs.length} giliranmu · {aiTurns.length} pertanyaan pemantik</p>
+              <div className="flex flex-wrap gap-1.5">{strategies.map((s) => <span key={s} className="chip tier2">{s}</span>)}</div>
+              <div>
+                <p className="text-xs font-semibold mb-1">Pertanyaan kunci dari AI</p>
+                <ul className="text-sm list-disc pl-5 flex flex-col gap-1">{aiTurns.slice(0, 3).map((d, i) => <li key={i}>{d.text.length > 140 ? d.text.slice(0, 138) + '…' : d.text}</li>)}</ul>
+              </div>
+              <div>
+                <p className="text-xs font-semibold mb-1">Pikiranmu selama diskusi</p>
+                <ul className="text-sm list-disc pl-5 flex flex-col gap-1">{stuMsgs.slice(0, 3).map((d, i) => <li key={i}>{d.text.length > 120 ? d.text.slice(0, 118) + '…' : d.text}</li>)}</ul>
+              </div>
+            </div>
+          </div>
+          <div className="card p-5 flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="rev-input" className="font-semibold">(a) Jawaban Revisi</label>
+              <textarea id="rev-input" className="field" rows={4} placeholder="Tulis ulang jawabanmu dengan kata-katamu sendiri…" value={rv} onChange={(e) => setRv(e.target.value)} />
+              <span className="text-xs" style={{ color: wr >= 8 ? 'var(--good)' : 'var(--muted)' }}>{wr} kata · minimal 8 kata</span>
+            </div>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="why-input" className="font-semibold">(b) Alasan Perubahan Pemikiran</label>
+              <textarea id="why-input" className="field" rows={3} placeholder="Apa yang berubah dari pemikiranmu, dan apa yang membuatmu berubah?" value={rs} onChange={(e) => setRs(e.target.value)} />
+              <span className="text-xs" style={{ color: wrs >= 6 ? 'var(--good)' : 'var(--muted)' }}>{wrs} kata · minimal 6 kata</span>
+            </div>
+            <div className="flex justify-end">
+              <button className="btn btn-primary" disabled={wr < 8 || wrs < 6} onClick={submitRev}>Kirim revisi & lanjut ke T1 <Icon n="arrow" size={16} /></button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {stage === 4 && (
+        <div className="grid lg:grid-cols-2 gap-5">
+          <div className="flex flex-col gap-4">
+            <TaskCard L={L} which="t1" tag="T1 · Soal paralel baru" />
+            <div className="card p-5 flex flex-col gap-2">
+              <label htmlFor="t1-input" className="font-semibold">Jawabanmu (mandiri)</label>
+              <textarea id="t1-input" className="field" rows={7} placeholder="Terapkan pemahamanmu pada soal baru ini. Jelaskan alasan, beri contoh, dan sebutkan hal yang masih kamu ragukan atau ingin kamu cek…" value={d1} onChange={(e) => setD1(e.target.value)} />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs" style={{ color: w1 >= 8 ? 'var(--good)' : 'var(--muted)' }}>{w1} kata · minimal 8 kata</span>
+                <button className="btn btn-primary" disabled={w1 < 8} onClick={submitT1}>Selesai & hitung CTI <Icon n="bars" size={16} /></button>
+              </div>
+            </div>
+          </div>
+          <LockedAI title="AI dinonaktifkan" text="Tantangan ini menguji apakah pemahamanmu bisa dipakai pada soal baru tanpa bantuan AI." />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Hasil CTI ---------- */
+function Result({ lvl, s, onReset, onGoTeacher }) {
+  const cti = T.ctiCore(s.scores);
+  const d5 = T.dimScore(s.scores.D5);
+  const [open, setOpen] = useState('D1');
+  const t1base = Math.round((T.dimTotal(s.scores.D1) + T.dimTotal(s.scores.D2)) / 32 * 100);
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="card p-5 grid md:grid-cols-[auto_1fr] gap-6 items-center">
+        <div className="flex flex-col items-center gap-2">
+          <Ring value={cti} />
+          <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>CTI-Core</span>
+        </div>
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="font-display text-2xl font-bold">Hasil Cognitive Thinking Index</h2>
+            <LabelChip v={cti} /><StatusPill s={s.status} />
+          </div>
+          <p className="text-sm" style={{ color: 'var(--muted)' }}>
+            CTI-Core adalah rata-rata D1–D4, dengan D<sub>i</sub> = (total 4 indikator ÷ 16) × 100. Skor ini <b>Provisional</b> sampai guru memeriksa kutipan bukti dan memvalidasinya.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {DIMS.filter((d) => d.core).map((d) => {
+              const v = T.dimScore(s.scores[d.k]);
+              return (
+                <div key={d.k}>
+                  <div className="flex justify-between text-sm"><span><b>{d.k}</b> {d.name}</span><span className="tabular-nums font-semibold">{v}</span></div>
+                  <div className="bar"><i style={{ width: v + '%' }} /></div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="rounded-xl p-3 flex flex-wrap items-center gap-3" style={{ background: 'var(--warm-soft)' }}>
+            <Icon n="repeat" className="text-[var(--warm)]" />
+            <div className="flex-1 min-w-[200px]">
+              <p className="text-sm font-semibold">Profil terpisah · D5 {DIMS[4].name}: <span className="tabular-nums">{d5}</span> <LabelChip v={d5} /></p>
+              <p className="text-xs" style={{ color: 'var(--muted)' }}>Tidak dihitung dalam CTI-Core. Menggambarkan bagaimana kamu mengatur bantuan AI, bukan seberapa sering memakainya.</p>
+            </div>
+          </div>
+          <p className="text-sm">Pemikiran mandiri (D1–D2): T0 <b className="tabular-nums">{s.base}</b> → T1 <b className="tabular-nums">{t1base}</b></p>
+        </div>
+      </div>
+
+      <div className="card">
+        <div className="p-4 border-b" style={{ borderColor: 'var(--line)' }}><h3 className="font-display font-bold">Rubrik 0–4 dengan kutipan bukti</h3></div>
+        {DIMS.map((d) => {
+          const isOpen = open === d.k;
+          return (
+            <div key={d.k} className="border-b last:border-b-0" style={{ borderColor: 'var(--line)' }}>
+              <button className="acc" onClick={() => setOpen(isOpen ? '' : d.k)} aria-expanded={isOpen}>
+                <span className="font-semibold">{d.k} · {d.name}{!d.core && <span className="text-xs ml-2" style={{ color: 'var(--warm)' }}>profil terpisah</span>}</span>
+                <span className="tabular-nums font-bold">{T.dimScore(s.scores[d.k])}</span>
+              </button>
+              {isOpen && (
+                <div className="px-4 pb-4 flex flex-col gap-3">
+                  {d.ind.map((name, i) => (
+                    <div key={i} className="indrow">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold">{d.k}.{i + 1} {name}</span>
+                        <span className="scorebadge">{s.scores[d.k][i]}/4 · {LEVEL_NAMES[s.scores[d.k][i]]}</span>
+                      </div>
+                      <Quote ev={s.evidence[d.k][i]} />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="flex flex-wrap gap-3">
+        <button className="btn btn-primary" onClick={onGoTeacher}><Icon n="clip" size={16} />Buka di Dashboard Guru untuk validasi</button>
+        <button className="btn btn-ghost" onClick={onReset}><Icon n="reset" size={16} />Ulangi simulasi</button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Dashboard Guru ---------- */
+function Teacher({ students, setStudents, tclass, setTclass, selId, setSelId, tab, setTab, toast }) {
+  const L = LV[tclass];
+  const list = students.filter((s) => s.level === tclass);
+  const sel = list.find((s) => s.id === selId) || list[0] || null;
+  const avg = (fn) => list.length ? Math.round(list.reduce((a, s) => a + fn(s), 0) / list.length) : 0;
+  const clsDims = DIMS.map((d) => avg((s) => T.dimScore(s.scores[d.k])));
+  const stuDims = sel ? dimVals(sel.scores) : null;
+  const avgCti = avg((s) => T.ctiCore(s.scores));
+  const validated = list.filter((s) => s.status === 'Validated').length;
+  const baseAvg = avg((s) => s.base);
+  const t1Avg = avg((s) => Math.round((T.dimTotal(s.scores.D1) + T.dimTotal(s.scores.D2)) / 32 * 100));
+
+  const setScore = (id, k, i, v) => {
+    setStudents((arr) => arr.map((s) => {
+      if (s.id !== id || s.scores[k][i] === v) return s;
+      const sc = { ...s.scores, [k]: s.scores[k].map((x, j) => j === i ? v : x) };
+      return { ...s, scores: sc, edits: [...s.edits, { ind: k + '.' + (i + 1), from: s.scores[k][i], to: v, at: fmtDate() }],
+        status: 'Provisional', validatedBy: null, validatedAt: null };
+    }));
+  };
+  const validate = (id) => {
+    setStudents((arr) => arr.map((s) => s.id === id ? { ...s, status: 'Validated', validatedBy: 'Bu Ratna (Guru)', validatedAt: fmtDate() } : s));
+    toast('Skor divalidasi. Status berubah menjadi Validated.');
+  };
+  const unvalidate = (id) => setStudents((arr) => arr.map((s) => s.id === id ? { ...s, status: 'Provisional', validatedBy: null, validatedAt: null } : s));
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="seg" role="group" aria-label="Pilih kelas">
+          {['smp', 'sma'].map((k) => (
+            <button key={k} className={tclass === k ? 'on' : ''} onClick={() => { setTclass(k); setSelId(null); }}>{LV[k].kelas} · {LV[k].jenjang}</button>
+          ))}
+        </div>
+        <span className="text-sm" style={{ color: 'var(--muted)' }}>{L.mapel}</span>
+      </div>
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="card p-4"><p className="kpi-l">Siswa selesai T1</p><p className="kpi">{list.length}</p></div>
+        <div className="card p-4"><p className="kpi-l">Rata-rata CTI-Core</p><p className="kpi">{avgCti}</p><LabelChip v={avgCti} /></div>
+        <div className="card p-4"><p className="kpi-l">Rata-rata D5 (terpisah)</p><p className="kpi" style={{ color: 'var(--warm)' }}>{clsDims[4]}</p></div>
+        <div className="card p-4"><p className="kpi-l">Tervalidasi</p><p className="kpi">{validated}<span className="text-base font-semibold" style={{ color: 'var(--muted)' }}>/{list.length}</span></p></div>
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-5">
+        <div className="card p-5">
+          <h3 className="font-display font-bold mb-1">Perbandingan dimensi D1–D5</h3>
+          <p className="text-xs mb-3" style={{ color: 'var(--muted)' }}>Rata-rata kelas{sel ? ' dan ' + sel.name : ''}. *D5 profil terpisah.</p>
+          <div className="flex flex-col gap-3">
+            {DIMS.map((d, i) => (
+              <div key={d.k}>
+                <div className="flex justify-between text-sm"><span className="font-semibold">{d.k}{d.core ? '' : '*'} <span style={{ color: 'var(--muted)' }} className="font-normal">{d.name}</span></span></div>
+                <div className="flex items-center gap-2"><div className="bar flex-1"><i style={{ width: clsDims[i] + '%' }} /></div><span className="tabular-nums text-xs w-7 text-right">{clsDims[i]}</span></div>
+                {stuDims && <div className="flex items-center gap-2 mt-1"><div className="bar flex-1"><i className="warm" style={{ width: stuDims[i] + '%' }} /></div><span className="tabular-nums text-xs w-7 text-right">{stuDims[i]}</span></div>}
+              </div>
+            ))}
+          </div>
+          <div className="flex gap-4 mt-4 text-xs" style={{ color: 'var(--muted)' }}>
+            <span className="flex items-center gap-1"><i className="dot" />Rata-rata kelas</span>
+            {sel && <span className="flex items-center gap-1"><i className="dot warm" />{sel.name}</span>}
+          </div>
+        </div>
+        <div className="card p-5 flex flex-col items-center">
+          <h3 className="font-display font-bold self-start mb-1">Radar kemampuan</h3>
+          <Radar cls={clsDims} stu={stuDims} />
+          <p className="text-sm self-start mt-2">Pemikiran mandiri D1–D2 kelas: T0 <b className="tabular-nums">{baseAvg}</b> → T1 <b className="tabular-nums">{t1Avg}</b></p>
+        </div>
+      </div>
+
+      <div className="card">
+        <div className="p-4 border-b" style={{ borderColor: 'var(--line)' }}><h3 className="font-display font-bold">Daftar siswa</h3></div>
+        <div className="overflow-x-auto">
+          <table className="tbl">
+            <thead><tr><th>Siswa</th><th>T0 → T1 (D1–D2)</th><th>CTI-Core</th><th>D5</th><th>Label</th><th>Status</th></tr></thead>
+            <tbody>
+              {list.map((s) => {
+                const c = T.ctiCore(s.scores), t1b = Math.round((T.dimTotal(s.scores.D1) + T.dimTotal(s.scores.D2)) / 32 * 100);
+                return (
+                  <tr key={s.id} className={sel && sel.id === s.id ? 'sel' : ''} onClick={() => setSelId(s.id)} tabIndex={0}
+                    onKeyDown={(e) => { if (e.key === 'Enter') setSelId(s.id); }}>
+                    <td className="font-semibold">{s.name}{s.live && <span className="chip tier1 ml-2">demo</span>}</td>
+                    <td className="tabular-nums">{s.base} → {t1b}</td>
+                    <td className="tabular-nums font-bold">{c}</td>
+                    <td className="tabular-nums" style={{ color: 'var(--warm)' }}>{T.dimScore(s.scores.D5)}</td>
+                    <td><LabelChip v={c} /></td>
+                    <td><StatusPill s={s.status} /></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {sel && (
+        <div className="card">
+          <div className="p-4 border-b flex flex-wrap items-center gap-3" style={{ borderColor: 'var(--line)' }}>
+            <h3 className="font-display font-bold text-lg">{sel.name}</h3>
+            <LabelChip v={T.ctiCore(sel.scores)} /><StatusPill s={sel.status} />
+            <div className="seg ml-auto" role="tablist">
+              <button role="tab" aria-selected={tab === 'trace'} className={tab === 'trace' ? 'on' : ''} onClick={() => setTab('trace')}><Icon n="route" size={14} />Cognitive Trace</button>
+              <button role="tab" aria-selected={tab === 'skor'} className={tab === 'skor' ? 'on' : ''} onClick={() => setTab('skor')}><Icon n="shield" size={14} />Skor & Validasi</button>
+            </div>
+          </div>
+          {tab === 'trace' ? <Trace s={sel} /> : <Scores s={sel} setScore={setScore} validate={validate} unvalidate={unvalidate} />}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Trace({ s }) {
+  const Lv = LV[s.level];
+  const nC = Lv.concepts.length;
+  const tl = [
+    { k: 't0', t: 'T0 · Jawaban awal mandiri', c: T.conceptCount(s.t0, Lv), w: T.wc(s.t0) },
+    { k: 'dlg', t: 'Dialog dengan AI Socratic' },
+    { k: 'rev', t: 'Revisi & alasan perubahan', c: T.conceptCount(s.revision, Lv), w: T.wc(s.revision) },
+    { k: 't1', t: 'T1 · Soal paralel tanpa AI', c: T.conceptCount(s.t1, Lv), w: T.wc(s.t1) }
+  ];
+  const diff = T.diffWords(s.t0, s.revision);
+  return (
+    <div className="p-5">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-5">
+        {tl.filter((x) => x.c !== undefined).map((x) => (
+          <div key={x.k} className="rounded-xl p-3" style={{ background: 'var(--surface2)' }}>
+            <p className="text-xs" style={{ color: 'var(--muted)' }}>{x.t.split(' · ')[0]}</p>
+            <p className="font-bold tabular-nums">{x.c}/{nC} konsep</p>
+            <p className="text-xs tabular-nums" style={{ color: 'var(--muted)' }}>{x.w} kata</p>
+          </div>
+        ))}
+        <div className="rounded-xl p-3" style={{ background: 'var(--surface2)' }}>
+          <p className="text-xs" style={{ color: 'var(--muted)' }}>Dialog AI</p>
+          <p className="font-bold tabular-nums">{s.dialog.filter((d) => d.role === 'student').length} giliran</p>
+          <p className="text-xs" style={{ color: 'var(--muted)' }}>{s.dialog.filter((d) => d.reported).length} laporan</p>
+        </div>
+      </div>
+      <ol className="trace">
+        <li><span className="tnode">T0</span>
+          <div className="tbody"><p className="tt">{tl[0].t}</p><p className="leading-relaxed">{s.t0}</p></div></li>
+        <li><span className="tnode"><Icon n="bot" size={14} /></span>
+          <div className="tbody"><p className="tt">{tl[1].t}</p>
+            <div className="flex flex-col gap-2">
+              {s.dialog.map((d, i) => (
+                <div key={i} className={d.role === 'ai' ? 'bubble-ai text-sm' : 'bubble-me text-sm self-end'} style={{ maxWidth: '100%' }}>
+                  {d.role === 'ai' && d.strategy && <span className="strat">{d.strategy}</span>}
+                  {d.text}
+                  {d.reported && <span className="flagnote"><Icon n="flag" size={11} />Dilaporkan siswa: {d.reported.reason}{d.reported.note ? ' · ' + d.reported.note : ''}</span>}
+                </div>
+              ))}
+            </div></div></li>
+        <li><span className="tnode">R</span>
+          <div className="tbody"><p className="tt">{tl[2].t}</p>
+            <p className="text-xs mb-1" style={{ color: 'var(--muted)' }}>Kata yang baru muncul dibanding T0 diberi sorotan.</p>
+            <p className="leading-relaxed">{diff.map((x, i) => x.n ? <mark key={i}>{x.t}</mark> : <span key={i}>{x.t}</span>)}</p>
+            <p className="quote mt-2"><span className="src">Alasan perubahan</span>“{s.reason}”</p></div></li>
+        <li><span className="tnode">T1</span>
+          <div className="tbody"><p className="tt">{tl[3].t}</p><p className="leading-relaxed">{s.t1}</p></div></li>
+      </ol>
+    </div>
+  );
+}
+
+function Scores({ s, setScore, validate, unvalidate }) {
+  return (
+    <div className="p-5 flex flex-col gap-5">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl p-3" style={{ background: 'var(--surface2)' }}>
+        <div className="flex-1 min-w-[220px]">
+          <p className="text-sm font-semibold">CTI-Core <span className="tabular-nums">{T.ctiCore(s.scores)}</span> · D5 <span className="tabular-nums" style={{ color: 'var(--warm)' }}>{T.dimScore(s.scores.D5)}</span> (terpisah)</p>
+          <p className="text-xs" style={{ color: 'var(--muted)' }}>
+            {s.status === 'Validated' ? 'Divalidasi oleh ' + s.validatedBy + ' pada ' + s.validatedAt + '.' : 'Skor otomatis masih Provisional. Periksa kutipan bukti, koreksi bila perlu, lalu validasi.'}
+          </p>
+        </div>
+        {s.status === 'Validated'
+          ? <button className="btn btn-ghost" onClick={() => unvalidate(s.id)}>Batalkan validasi</button>
+          : <button className="btn btn-primary" onClick={() => validate(s.id)}><Icon n="shield" size={16} />Validasi skor</button>}
+      </div>
+      {DIMS.map((d) => (
+        <section key={d.k}>
+          <div className="flex items-baseline justify-between mb-2">
+            <h4 className="font-display font-bold">{d.k} · {d.name}{!d.core && <span className="text-xs font-normal ml-2" style={{ color: 'var(--warm)' }}>profil terpisah dari CTI-Core</span>}</h4>
+            <span className="tabular-nums font-bold">{T.dimScore(s.scores[d.k])} <span className="text-xs font-normal" style={{ color: 'var(--muted)' }}>({T.dimTotal(s.scores[d.k])}/16)</span></span>
+          </div>
+          <div className="flex flex-col gap-3">
+            {d.ind.map((name, i) => {
+              const v = s.scores[d.k][i], a = s.auto[d.k][i];
+              return (
+                <div key={i} className="indrow">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-semibold">{d.k}.{i + 1} {name}</span>
+                    <div className="flex items-center gap-2">
+                      {v !== a && <span className="text-xs" style={{ color: 'var(--warm)' }}>diubah guru (otomatis: {a})</span>}
+                      <div className="score05" role="group" aria-label={'Skor ' + d.k + '.' + (i + 1)}>
+                        {[0, 1, 2, 3, 4].map((n) => (
+                          <button key={n} className={v === n ? 'on' : ''} aria-pressed={v === n} onClick={() => setScore(s.id, d.k, i, n)}>{n}</button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <Quote ev={s.evidence[d.k][i]} />
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+      {s.edits.length > 0 && (
+        <div>
+          <h4 className="font-display font-bold mb-1">Riwayat koreksi guru</h4>
+          <ul className="text-sm list-disc pl-5">{s.edits.map((e, i) => <li key={i}>{e.at}: indikator {e.ind} diubah dari {e.from} menjadi {e.to}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Aplikasi ---------- */
+const freshSession = () => ({ stage: 1, t0: '', dialog: [], revision: '', reason: '', t1: '' });
+
+function App() {
+  const [role, setRole] = useState('smp');
+  const [sessions, setSessions] = useState({ smp: freshSession(), sma: freshSession() });
+  const [students, setStudents] = useState(() => T.makeMocks());
+  const [tclass, setTclass] = useState('smp');
+  const [selId, setSelId] = useState(null);
+  const [tab, setTab] = useState('trace');
+  const [toastMsg, setToastMsg] = useState('');
+  const timer = useRef(null);
+  const toast = (m) => { setToastMsg(m); clearTimeout(timer.current); timer.current = setTimeout(() => setToastMsg(''), 2600); };
+
+  const update = (lvl) => (fn) => setSessions((p) => ({ ...p, [lvl]: fn(p[lvl]) }));
+  const liveOf = (lvl) => students.find((s) => s.id === 'live-' + lvl);
+
+  const finish = (lvl, t1) => {
+    const s = sessions[lvl];
+    const rec = T.buildStudent({ id: 'live-' + lvl, name: LV[lvl].persona + ' (kamu)', level: lvl, t0: s.t0, dialog: s.dialog, revision: s.revision, reason: s.reason, t1, live: true });
+    setStudents((arr) => arr.filter((x) => x.id !== rec.id).concat(rec));
+    setSessions((p) => ({ ...p, [lvl]: { ...p[lvl], t1, stage: 5 } }));
+  };
+  const reset = (lvl) => {
+    setStudents((arr) => arr.filter((x) => x.id !== 'live-' + lvl));
+    setSessions((p) => ({ ...p, [lvl]: freshSession() }));
+  };
+  const goTeacher = (lvl) => { setTclass(lvl); setSelId('live-' + lvl); setTab('skor'); setRole('guru'); window.scrollTo(0, 0); };
+
+  const roles = [
+    { k: 'smp', t: 'Siswa SMP', i: 'user' },
+    { k: 'sma', t: 'Siswa SMA', i: 'cap' },
+    { k: 'guru', t: 'Guru', i: 'users' }
+  ];
+
+  return (
+    <div>
+      <header className="topbar">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 justify-between">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="logo"><Icon n="sparkles" size={20} /></span>
+            <div className="min-w-0">
+              <h1 className="font-display text-xl font-extrabold leading-none">TEMAN <span className="chip tier1 align-middle">v2.0</span></h1>
+              <p className="text-xs mt-1 truncate" style={{ color: 'var(--muted)' }}>Teknologi Evaluasi Metakognitif dan Aktivitas Neurokognitif</p>
+            </div>
+          </div>
+          <div className="seg" role="group" aria-label="Ganti peran">
+            {roles.map((r) => (
+              <button key={r.k} className={role === r.k ? 'on' : ''} aria-pressed={role === r.k} onClick={() => { setRole(r.k); if (r.k !== 'guru') window.scrollTo(0, 0); }}>
+                <Icon n={r.i} size={15} />{r.t}
+              </button>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      <main className="py-5">
+        {role === 'guru' ? (
+          <Teacher students={students} setStudents={setStudents} tclass={tclass} setTclass={setTclass} selId={selId} setSelId={setSelId} tab={tab} setTab={setTab} toast={toast} />
+        ) : (
+          <StudentFlow key={role} lvl={role} session={sessions[role]} update={update(role)} student={liveOf(role)}
+            onFinish={(t1) => finish(role, t1)} onReset={() => reset(role)} onGoTeacher={() => goTeacher(role)} />
+        )}
+      </main>
+      <div className={'toast ' + (toastMsg ? 'show' : '')} role="status">{toastMsg}</div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body></html>
